@@ -1,0 +1,25 @@
+battery spec written to /home/scry1/build/llmsort-runs/order-2026-11-26/countries/anthropic_claude-fable-5.2.battery.json
+battery anchors-country-population-v1/n16/s1 · 16 entities · 56 core pairs · 499 calls/model
+benchmarking anthropic/claude-fable-5.2 ...
+model: anthropic/claude-fable-5.2 · template: canonical_v2 · battery: anchors-country-population-v1/n16/s1
+  signal           +1.307 [+1.017, +1.596] nats (n=56)  → 0.729
+  order-flip       +0.000 [+0.000, +0.064] rate (n=56)  → 1.000
+  order-residual   +0.003 [+0.001, +0.005] nats (n=56)  → 0.997
+  frustration      +0.005 curl fraction (n=41)  → 0.995
+  spin-survival    +1.000 [+0.510, +1.000] rate (n=4)  → 1.000
+  susceptibility   +0.001 [-0.001, +0.004] nats/spin (n=6)
+  polarity         -0.997 spearman (n=16)  → 0.999
+  paraphrase       +1.000 spearman (n=16)  → 1.000
+  null-bias        +0.000 [+0.000, +0.000] nats (n=8)  → 1.000
+  position-prior   +0.000 nats (n=2)  → 1.000
+  nuisance         +0.002 [+0.000, +0.004] nats (n=85)  → 0.998
+  orbit-coherence  +0.997 [+0.992, +1.002] energy fraction (n=17)  → 0.997
+  interaction      +0.001 [-0.000, +0.002] energy fraction (n=17)
+  harmonic         +0.013 energy fraction (n=1)  → 0.987
+  truth-slope      +0.806 slope (n=56)
+    nuisance:whitespace   +0.002 nats (n=17)
+    nuisance:markdown     +0.000 nats (n=17)
+    nuisance:bullet       +0.005 nats (n=17)
+    nuisance:halo         +0.002 nats (n=17)
+    nuisance:container    +0.002 nats (n=17)
+  coherence 0.997 (harmonic 0.997) · JUDGE SCORE 0.727 · 499 comparisons (0 cached) · 0 refusals · $3.9664

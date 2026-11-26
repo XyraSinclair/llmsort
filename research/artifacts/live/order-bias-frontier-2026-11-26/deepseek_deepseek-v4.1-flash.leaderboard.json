@@ -1,0 +1,20 @@
+[
+  {
+    "coherence": 0.9954401329574905,
+    "coherence_harmonic": 0.9953391906548704,
+    "cost_nanodollars": 118535690,
+    "frustration": 0.008420828173188186,
+    "judge_score": 0.7250847026097341,
+    "model": "deepseek/deepseek-v4.1-flash",
+    "nuisance_drift_nats": 0.0005229619125980434,
+    "null_bias_nats": 0.0,
+    "order_flip_rate": 0.0,
+    "order_residual_nats": 0.003944935288205708,
+    "paraphrase_spearman": 1.0,
+    "polarity_spearman": -1.0,
+    "refusals": 0,
+    "signal_nats": 1.303447482046413,
+    "spin_survival": 1.0,
+    "susceptibility_nats": 0.0
+  }
+]

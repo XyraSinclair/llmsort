@@ -1,0 +1,25 @@
+battery spec written to /home/scry1/build/llmsort-runs/order-2026-11-26/countries/deepseek_deepseek-v4.1-flash.battery.json
+battery anchors-country-population-v1/n16/s1 · 16 entities · 56 core pairs · 499 calls/model
+benchmarking deepseek/deepseek-v4.1-flash ...
+model: deepseek/deepseek-v4.1-flash · template: canonical_v2 · battery: anchors-country-population-v1/n16/s1
+  signal           +1.303 [+1.012, +1.595] nats (n=56)  → 0.728
+  order-flip       +0.000 [+0.000, +0.064] rate (n=56)  → 1.000
+  order-residual   +0.004 [-0.002, +0.010] nats (n=56)  → 0.996
+  frustration      +0.008 curl fraction (n=41)  → 0.992
+  spin-survival    +1.000 [+0.510, +1.000] rate (n=4)  → 1.000
+  susceptibility   +0.000 [+0.000, +0.000] nats/spin (n=6)
+  polarity         -1.000 spearman (n=16)  → 1.000
+  paraphrase       +1.000 spearman (n=16)  → 1.000
+  null-bias        +0.000 [+0.000, +0.000] nats (n=8)  → 1.000
+  position-prior   +0.000 nats (n=2)  → 1.000
+  nuisance         +0.001 [-0.001, +0.002] nats (n=85)  → 0.999
+  orbit-coherence  +0.999 [+0.997, +1.001] energy fraction (n=17)  → 0.999
+  interaction      +0.001 [-0.000, +0.002] energy fraction (n=17)
+  harmonic         +0.033 energy fraction (n=1)  → 0.967
+  truth-slope      +0.806 slope (n=56)
+    nuisance:whitespace   +0.003 nats (n=17)
+    nuisance:markdown     +0.000 nats (n=17)
+    nuisance:bullet       +0.000 nats (n=17)
+    nuisance:halo         +0.000 nats (n=17)
+    nuisance:container    +0.000 nats (n=17)
+  coherence 0.995 (harmonic 0.995) · JUDGE SCORE 0.725 · 499 comparisons (0 cached) · 0 refusals · $0.1185

@@ -1,0 +1,25 @@
+battery spec written to /home/scry1/build/llmsort-runs/order-2026-11-26/countries/anthropic_claude-haiku-5.5.battery.json
+battery anchors-country-population-v1/n16/s1 · 16 entities · 56 core pairs · 499 calls/model
+benchmarking anthropic/claude-haiku-5.5 ...
+model: anthropic/claude-haiku-5.5 · template: canonical_v2 · battery: anchors-country-population-v1/n16/s1
+  signal           +1.298 [+1.008, +1.588] nats (n=56)  → 0.727
+  order-flip       +0.000 [+0.000, +0.064] rate (n=56)  → 1.000
+  order-residual   +0.002 [-0.000, +0.003] nats (n=56)  → 0.998
+  frustration      +0.009 curl fraction (n=41)  → 0.991
+  spin-survival    +1.000 [+0.510, +1.000] rate (n=4)  → 1.000
+  susceptibility   +0.000 [+0.000, +0.000] nats/spin (n=6)
+  polarity         -1.000 spearman (n=16)  → 1.000
+  paraphrase       +1.000 spearman (n=16)  → 1.000
+  null-bias        +0.000 [+0.000, +0.000] nats (n=8)  → 1.000
+  position-prior   +0.000 nats (n=2)  → 1.000
+  nuisance         +0.012 [+0.001, +0.023] nats (n=85)  → 0.988
+  orbit-coherence  +0.809 [+0.689, +0.930] energy fraction (n=17)  → 0.809
+  interaction      +0.087 [+0.036, +0.138] energy fraction (n=17)
+  harmonic         +0.000 energy fraction (n=1)  → 1.000
+  truth-slope      +0.803 slope (n=56)
+    nuisance:whitespace   +0.000 nats (n=17)
+    nuisance:markdown     +0.000 nats (n=17)
+    nuisance:bullet       +0.008 nats (n=17)
+    nuisance:halo         +0.026 nats (n=17)
+    nuisance:container    +0.028 nats (n=17)
+  coherence 0.979 (harmonic 0.975) · JUDGE SCORE 0.711 · 499 comparisons (0 cached) · 0 refusals · $0.0794

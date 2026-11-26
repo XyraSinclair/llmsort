@@ -1,0 +1,20 @@
+[
+  {
+    "coherence": 0.9787707732751926,
+    "coherence_harmonic": 0.9749094617040909,
+    "cost_nanodollars": 79352200,
+    "frustration": 0.008602565525339482,
+    "judge_score": 0.7114385047105052,
+    "model": "anthropic/claude-haiku-5.5",
+    "nuisance_drift_nats": 0.012444911949298585,
+    "null_bias_nats": 0.0,
+    "order_flip_rate": 0.0,
+    "order_residual_nats": 0.0016076018594590664,
+    "paraphrase_spearman": 1.0,
+    "polarity_spearman": -1.0,
+    "refusals": 0,
+    "signal_nats": 1.297805135105802,
+    "spin_survival": 1.0,
+    "susceptibility_nats": 0.0
+  }
+]

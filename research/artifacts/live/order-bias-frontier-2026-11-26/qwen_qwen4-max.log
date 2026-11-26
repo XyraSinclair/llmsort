@@ -1,0 +1,4 @@
+battery spec written to /home/scry1/build/llmsort-runs/order-2026-11-26/countries/qwen_qwen4-max.battery.json
+battery anchors-country-population-v1/n16/s1 · 16 entities · 56 core pairs · 499 calls/model
+benchmarking qwen/qwen4-max ...
+Error: Provider(Provider { provider: "openrouter", message: "Provider returned error", retryable: false, context: Some(ErrorContext { http_status: Some(400), provider_code: Some("400"), request_id: None }) })

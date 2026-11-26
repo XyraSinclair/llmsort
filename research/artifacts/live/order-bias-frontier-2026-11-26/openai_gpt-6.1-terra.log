@@ -1,0 +1,25 @@
+battery spec written to /home/scry1/build/llmsort-runs/order-2026-11-26/countries/openai_gpt-6.1-terra.battery.json
+battery anchors-country-population-v1/n16/s1 · 16 entities · 56 core pairs · 499 calls/model
+benchmarking openai/gpt-6.1-terra ...
+model: openai/gpt-6.1-terra · template: canonical_v2 · battery: anchors-country-population-v1/n16/s1
+  signal           +1.299 [+1.011, +1.587] nats (n=56)  → 0.727
+  order-flip       +0.000 [+0.000, +0.064] rate (n=56)  → 1.000
+  order-residual   +0.002 [-0.001, +0.005] nats (n=56)  → 0.998
+  frustration      +0.008 curl fraction (n=41)  → 0.992
+  spin-survival    +1.000 [+0.510, +1.000] rate (n=4)  → 1.000
+  susceptibility   +0.000 [+0.000, +0.000] nats/spin (n=6)
+  polarity         -0.997 spearman (n=16)  → 0.999
+  paraphrase       +0.997 spearman (n=16)  → 0.999
+  null-bias        +0.000 [+0.000, +0.000] nats (n=8)  → 1.000
+  position-prior   +0.000 nats (n=2)  → 1.000
+  nuisance         +0.000 [+0.000, +0.000] nats (n=85)  → 1.000
+  orbit-coherence  +0.994 [+0.986, +1.003] energy fraction (n=17)  → 0.994
+  interaction      +0.003 [-0.002, +0.008] energy fraction (n=17)
+  harmonic         +0.018 energy fraction (n=1)  → 0.982
+  truth-slope      +0.801 slope (n=56)
+    nuisance:whitespace   +0.000 nats (n=17)
+    nuisance:markdown     +0.000 nats (n=17)
+    nuisance:bullet       +0.000 nats (n=17)
+    nuisance:halo         +0.000 nats (n=17)
+    nuisance:container    +0.000 nats (n=17)
+  coherence 0.996 (harmonic 0.996) · JUDGE SCORE 0.725 · 499 comparisons (0 cached) · 0 refusals · $0.3909

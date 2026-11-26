@@ -1,0 +1,20 @@
+[
+  {
+    "coherence": 0.9963370213789814,
+    "coherence_harmonic": 0.9963056819852102,
+    "cost_nanodollars": 504964000,
+    "frustration": 0.008852425966800928,
+    "judge_score": 0.7264095195964322,
+    "model": "openai/gpt-6.2-sol",
+    "nuisance_drift_nats": 0.004968693618800451,
+    "null_bias_nats": 0.0,
+    "order_flip_rate": 0.0,
+    "order_residual_nats": 0.0035913483407501224,
+    "paraphrase_spearman": 1.0,
+    "polarity_spearman": -0.9970588235294118,
+    "refusals": 0,
+    "signal_nats": 1.305932164201114,
+    "spin_survival": 1.0,
+    "susceptibility_nats": 0.0
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "coherence": 0.997391287993074,
+    "coherence_harmonic": 0.9973775673711882,
+    "cost_nanodollars": 3966416000,
+    "frustration": 0.0054090061833709175,
+    "judge_score": 0.7273439941968285,
+    "model": "anthropic/claude-fable-5.2",
+    "nuisance_drift_nats": 0.0021378605239224325,
+    "null_bias_nats": 0.0,
+    "order_flip_rate": 0.0,
+    "order_residual_nats": 0.0030705155443325285,
+    "paraphrase_spearman": 1.0,
+    "polarity_spearman": -0.9970588235294118,
+    "refusals": 0,
+    "signal_nats": 1.3065460524891004,
+    "spin_survival": 1.0,
+    "susceptibility_nats": 0.0014536357916850203
+  }
+]
