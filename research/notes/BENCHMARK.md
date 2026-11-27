@@ -109,9 +109,13 @@ model: openai/gpt-5.4-mini · template: canonical_v2
 
 Every rate carries its denominator and a 95% interval (Wilson for rates,
 ±1.96 se for means). `signal` is in nats: 0.7 ≈ "typically feels a 2×
-difference". Raw per-call records ship in the JSONL output
-(`--out reports.jsonl`) so any number in the table can be recomputed from
-the judgements themselves.
+difference". The report (`--out reports.jsonl`) carries the parsed
+log-ratio of each core, polarity, paraphrase, null and nuisance call and
+per-probe summaries for spin, orbit and the harmonic cycle.
+`--evidence exchanges.jsonl` adds every provider exchange as sent and as
+received (the exact messages, the raw reply, served model, tokens, cost,
+time), one line per call across all blocks, flushed as it happens. Packs
+from before 2026-11-26 have the report only.
 
 ## Adversarial review (what a lab gaming this would try)
 
@@ -209,7 +213,7 @@ battery slug.
 ```bash
 cardinal bench \
   --models "openai/gpt-5.4-mini,google/gemini-2.5-flash,..." \
-  --no-cache --out reports.jsonl
+  --no-cache --out reports.jsonl --evidence exchanges.jsonl
 
 # public-tier scale: pool-generated battery, replayable spec
 cardinal bench \
