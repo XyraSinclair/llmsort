@@ -5,6 +5,14 @@ ground-truth labels**, purely from internal consistency under
 meaning-preserving transformations, plus a signal axis so consistency
 cannot be faked by refusing to discriminate.
 
+**This file is the specification: what runs and how it is scored.** It
+holds two instruments. The *battery* (`cardinal bench`, below) is frozen
+and is the series that reaches back to July 2026. The *reading*
+(§ "The reading") is the current measurement, on hard material, and is
+what <https://pairwiseratio.org> shows. Options, open questions and
+designs not yet run live in dated notes beside this file and are never
+specification; a note's status line says which it is.
+
 ## The argument
 
 Every LLM-judge eval in circulation scores *agreement with a reference*
@@ -34,11 +42,46 @@ question that does need references. Labs should treat JCB as the
 qualification test that makes reference-based evals meaningful: agreement
 scores from an incoherent judge are noise about noise.
 
-## Dimensions
+## The reading
 
-194 comparisons per model on a fixed public corpus (v1.2) (8 short texts, judged
-by "depth of insight about living well"), all through the ordinary
-counterbalanced pairwise machinery:
+Defined by its first run, `research/artifacts/live/jcb-v2-pilot-2026-11-27/`
+(protocol, advance claims, results, every exchange).
+
+- **Unit.** One attribute with one pair of texts. `x` is the judged
+  log-ratio in favour of one text, in nats.
+- **Arm.** One way of presenting a unit, drawn twice. The first reading
+  has five: as written; texts exchanged; criterion restated; an author
+  line above each text; the two author lines exchanged.
+- **Generator.** Two arms that should give the same `x`: order, wording,
+  attribution. For each, β is half the mean gap between its two states,
+  and ρ the effect in a single pair net of re-asking:
+  ρ² = mean(D − W) / 4, D the mean squared difference between draws in
+  opposite states, W between draws in the same state.
+- **Budget.** The variance of one answer splits into the pair, re-asking
+  (W / 2), and one term per generator ((mean squared gap between state
+  means − re-asking) / 4). The **coherent fraction** is the pair's share.
+  It is unchanged if a judge scales every log-ratio, so exaggeration buys
+  nothing; a judge that always ties has no variance to split, which is
+  why the mean size of the answers is reported beside it and never
+  multiplied in.
+- **Intervals** resample attributes. Two judges differ on a quantity
+  when their intervals for it do not overlap on the units both ran.
+- **Evidence.** Every call runs with `--evidence`; the pack keeps the
+  exact messages of every arm of every unit and each raw reply.
+
+What the first reading found: re-asking is the largest loss in every
+judge; no judge leans toward the first text or the senior author; no
+single generator separates two judges at 148 units, and the total does.
+Not yet in the reading: closure (these units have no cycles) and response
+to a known ratio.
+
+## The battery
+
+202 comparisons per model on a fixed public corpus (8 short texts, judged
+by "depth of insight about living well"; 194 before 2026-08-20, when a
+fifth nuisance edit and a position prior were added), all through the
+ordinary counterbalanced pairwise machinery. Scores from the two sizes
+compare only on the axes both have.
 
 | # | Dimension | Measures | Raw unit | Subscore |
 |---|---|---|---|---|
