@@ -496,6 +496,12 @@ enum Commands {
         /// SQLite cache path (default: shared user cache)
         #[arg(long)]
         cache: Option<PathBuf>,
+        /// Write the provider exchange (exact messages sent, raw reply,
+        /// served model, tokens, cost, time) to this JSONL path. Plain
+        /// judgements only; a cache hit makes no exchange and leaves the
+        /// file empty
+        #[arg(long)]
+        evidence: Option<PathBuf>,
         /// Susceptibility probe: judge under neutral, pro-first, and
         /// pro-second requester framings (each in both presentation orders,
         /// 6 comparisons) and report whether the belief survives the spin
@@ -1889,6 +1895,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             json,
             no_cache,
             cache,
+            evidence,
             spin,
             sweep,
             orbit,
@@ -2371,8 +2378,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .as_ref()
                 .map(|c| c as &dyn llmsort::cache::PairwiseCache);
 
+            let evidence = match evidence.as_ref() {
+                Some(path) => Some(llmsort_experiments::EvidenceLog::create(path)?),
+                None => None,
+            };
             let (judgement, usage) = llmsort::rerank::compare_pair(
-                &gateway,
+                &llmsort_experiments::evidence::Tap {
+                    inner: &gateway,
+                    log: evidence.as_ref(),
+                    battery: "",
+                    block: "judge".to_string(),
+                    i: 0,
+                    j: 1,
+                },
                 cache_ref,
                 llmsort::rerank::PairwiseComparisonRequest {
                     spec,
