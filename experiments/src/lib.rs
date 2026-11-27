@@ -15,6 +15,7 @@ pub mod bench;
 pub mod canonize;
 pub mod ensemble;
 pub mod evaluation;
+pub mod evidence;
 pub mod experiments;
 pub mod judgement_run;
 pub mod landing;
@@ -38,6 +39,7 @@ pub use canonize::{
     canonize, planned_sorts, CandidateCanonicality, CanonizeError, CanonizeOptions, CanonizeReport,
 };
 pub use ensemble::{judge_geometry, JudgeGeometry, JudgePortfolioEntry};
+pub use evidence::EvidenceLog;
 pub use experiments::{
     expand_prompt_experiment_request, AttributePolarity, AttributeVariantSpec,
     PromptExperimentConfig, PromptExperimentError,

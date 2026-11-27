@@ -429,9 +429,14 @@ enum Commands {
         /// Write the resolved battery spec JSON here (replayability)
         #[arg(long)]
         battery_out: Option<PathBuf>,
-        /// Write full per-model reports (raw calls included) to this JSONL path
+        /// Write full per-model reports (parsed calls included) to this JSONL path
         #[arg(long)]
         out: Option<PathBuf>,
+        /// Write every provider exchange (exact messages sent, raw reply,
+        /// served model, tokens, cost, time) to this JSONL path, one line
+        /// per call, flushed as it happens
+        #[arg(long)]
+        evidence: Option<PathBuf>,
         /// Emit the leaderboard as JSON on stdout
         #[arg(long)]
         json: bool,
@@ -1614,6 +1619,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             battery,
             battery_out,
             out,
+            evidence,
             json,
             no_cache,
             cache,
@@ -1667,6 +1673,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Some(path) => Some(std::io::BufWriter::new(std::fs::File::create(path)?)),
                 None => None,
             };
+            let evidence = match evidence.as_ref() {
+                Some(path) => Some(Arc::new(llmsort_experiments::EvidenceLog::create(path)?)),
+                None => None,
+            };
             let mut reports = Vec::new();
             for model in &model_list {
                 eprintln!("benchmarking {model} ...");
@@ -1678,6 +1688,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         template: template.clone(),
                         concurrency,
                         battery: battery_spec.clone(),
+                        evidence: evidence.clone(),
                     },
                 )
                 .await?;

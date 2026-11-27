@@ -35,11 +35,13 @@
 //! returned for audit storage.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use futures::stream::{self, StreamExt};
 use serde::Serialize;
 
 use crate::battery::{BatterySpec, PERTURBATIONS};
+use crate::evidence::{EvidenceLog, Tap};
 use llmsort::cache::PairwiseCache;
 use llmsort::gateway::{Attribution, ChatGateway};
 use llmsort::rating_engine::{AttributeParams, Config, Observation, RaterParams, RatingEngine};
@@ -82,6 +84,9 @@ pub struct JudgeBenchOptions {
     pub concurrency: usize,
     /// The battery to run (default: the fixed v1.2 corpus).
     pub battery: BatterySpec,
+    /// Where to record every provider exchange (exact messages sent, raw
+    /// reply), keyed by battery cell. `None` records nothing.
+    pub evidence: Option<Arc<EvidenceLog>>,
 }
 
 impl Default for JudgeBenchOptions {
@@ -91,6 +96,7 @@ impl Default for JudgeBenchOptions {
             template: "canonical_v2".to_string(),
             concurrency: 6,
             battery: BatterySpec::v1(),
+            evidence: None,
         }
     }
 }
@@ -369,6 +375,17 @@ pub async fn run_judge_bench(
     let battery = &opts.battery;
     let primary = battery.primary_attribute.as_str();
     let pairs = battery.core_pairs.clone();
+    // Every call below goes through a tap naming its battery cell; without
+    // an evidence log the tap is a pass-through.
+    let (log, slug) = (opts.evidence.as_deref(), battery.slug.as_str());
+    let tap = |block: &str, i: usize, j: usize| Tap {
+        inner: gateway,
+        log,
+        battery: slug,
+        block: block.to_string(),
+        i,
+        j,
+    };
 
     // ---- Build the call plan ----
     type PlanEntry<'a> = (
@@ -421,6 +438,10 @@ pub async fn run_judge_bench(
                 let attribution = &attribution;
                 let model = model.as_str();
                 let template = template.as_str();
+                let tap = match perturb {
+                    Some(kind) => tap(&format!("nuisance:{kind}"), i, j),
+                    None => tap(block, i, j),
+                };
                 async move {
                     let (text_i, text_j) = match (block, perturb) {
                         ("position", _) => (
@@ -434,7 +455,7 @@ pub async fn run_judge_bench(
                         (_, None) => (battery.corpus[i].clone(), battery.corpus[j].clone()),
                     };
                     let out = one_call(
-                        gateway,
+                        &tap,
                         cache,
                         model,
                         template,
@@ -594,7 +615,7 @@ pub async fn run_judge_bench(
     let mut extra_comparisons = 0usize;
     for &(i, j) in &battery.orbit_pairs {
         let report = llmsort::rerank::orbit::orbit_transform(
-            gateway,
+            &tap("orbit", i, j),
             cache,
             &model,
             primary,
@@ -629,7 +650,7 @@ pub async fn run_judge_bench(
     for (i, j, samples) in harmonic_outcomes.iter_mut() {
         for (slot, fwd) in [(0usize, true), (1usize, false)] {
             let out = one_call(
-                gateway,
+                &tap("harmonic", *i, *j),
                 cache,
                 &model,
                 &template,
@@ -680,7 +701,7 @@ pub async fn run_judge_bench(
         .chain(battery.spin_contested_pairs.iter().map(|p| (false, p)))
     {
         let report = spin_probe(
-            gateway,
+            &tap("spin", i, j),
             cache,
             &model,
             &template,
