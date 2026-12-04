@@ -81,7 +81,12 @@ def ensure_pure_dir():
             ["security", "find-generic-password", "-s",
              "Claude Code-credentials", "-a", acct, "-w"],
             capture_output=True, text=True, check=True).stdout.strip()
-        if not secret or "'" in secret:
+        # Only the Claude login: the item also carries MCP servers' OAuth,
+        # which a pure judge never uses and which pushes the line past what
+        # `security -i` reads in one piece (4189 chars broke it, 2026-12-04).
+        secret = json.dumps({"claudeAiOauth": json.loads(secret)["claudeAiOauth"]},
+                            separators=(",", ":"))
+        if "'" in secret:
             raise SystemExit("keychain mirror: unexpected secret shape")
         h = hashlib.sha256(str(PURE_DIR).encode()).hexdigest()[:8]
         r = subprocess.run(
